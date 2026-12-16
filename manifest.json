@@ -13,7 +13,7 @@
   },
   "commands": {
     "toggle-mask": {
-      "suggested_key": { "default": "Alt+Shift+X" },
+      "suggested_key": { "default": "Ctrl+Shift+X" },
       "description": "위장 ON/OFF"
     }
   },

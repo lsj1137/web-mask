@@ -199,6 +199,18 @@
     apply();
   });
 
+  // 브라우저 단축키(commands)는 OS·다른 확장과 겹치면 조용히 미등록되므로 페이지 안에서도 직접 감지
+  // 한글 입력 상태에선 e.key 가 'ㅌ'이라 e.code 로 판정
+  window.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey && e.shiftKey && !e.altKey && e.code === 'KeyX')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    chrome.storage.local.get({ enabled: false, toggledAt: 0 }, ({ enabled, toggledAt }) => {
+      if (Date.now() - toggledAt < 500) return;
+      chrome.storage.local.set({ enabled: !enabled, toggledAt: Date.now() });
+    });
+  }, true);
+
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     if (changes.enabled) state.enabled = changes.enabled.newValue;
