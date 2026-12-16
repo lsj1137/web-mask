@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Office Mask",
+  "version": "1.0.0",
+  "description": "웹페이지를 엑셀 / 워드 / VS Code / 터미널 화면처럼 위장합니다.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Office Mask"
+  },
+  "commands": {
+    "toggle-mask": {
+      "suggested_key": { "default": "Alt+Shift+X" },
+      "description": "위장 ON/OFF"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["reader.js", "shell.js", "content.js"],
+      "css": ["mask.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

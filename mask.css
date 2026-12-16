@@ -1,0 +1,477 @@
+/* ===== 테마별 변수 ===== */
+html.qs-excel {
+  --qs-font: Calibri, "맑은 고딕", "Malgun Gothic", sans-serif;
+  --qs-size: 13px;
+  --qs-bg: #ffffff;
+  --qs-fg: #000000;
+  --qs-link: #1f1f1f;
+  --qs-line: #d4d4d4;
+  --qs-top: 74px;
+  --qs-left: 40px;
+  --qs-bottom: 22px;
+  --qs-row: 20px;
+  --qs-bar: #217346;
+  --qs-bar-fg: #ffffff;
+  --qs-tool: #ffffff;
+  --qs-tool-fg: #333333;
+  --qs-gutter: #f3f3f3;
+  --qs-gutter-fg: #444444;
+  --qs-status: #f3f3f3;
+  --qs-status-fg: #444444;
+}
+
+html.qs-word {
+  --qs-font: "맑은 고딕", "Malgun Gothic", Calibri, sans-serif;
+  --qs-size: 14px;
+  --qs-bg: #e9e9e9;
+  --qs-fg: #222222;
+  --qs-link: #1a4fa0;
+  --qs-line: #e0e0e0;
+  --qs-top: 54px;
+  --qs-left: 0px;
+  --qs-bottom: 22px;
+  --qs-row: 20px;
+  --qs-bar: #185abd;
+  --qs-bar-fg: #ffffff;
+  --qs-tool: #f3f3f3;
+  --qs-tool-fg: #333333;
+  --qs-gutter: transparent;
+  --qs-gutter-fg: transparent;
+  --qs-status: #f3f3f3;
+  --qs-status-fg: #444444;
+}
+
+html.qs-vscode {
+  --qs-font: Consolas, "D2Coding", "Courier New", monospace;
+  --qs-size: 13px;
+  --qs-bg: #1e1e1e;
+  --qs-fg: #d4d4d4;
+  --qs-link: #4ec9b0;
+  --qs-line: #333333;
+  --qs-top: 57px;
+  --qs-left: 52px;
+  --qs-bottom: 22px;
+  --qs-row: 19px;
+  --qs-bar: #252526;
+  --qs-bar-fg: #969696;
+  --qs-tool: #1e1e1e;
+  --qs-tool-fg: #a9a9a9;
+  --qs-gutter: #1e1e1e;
+  --qs-gutter-fg: #858585;
+  --qs-status: #007acc;
+  --qs-scroll: #424242;
+  --qs-select: #264f78;
+  --qs-status-fg: #ffffff;
+}
+
+html.qs-terminal {
+  --qs-font: "Cascadia Mono", Consolas, "D2Coding", monospace;
+  --qs-size: 13px;
+  --qs-bg: #0c0c0c;
+  --qs-fg: #cccccc;
+  --qs-link: #3b8eea;
+  --qs-line: #333333;
+  --qs-top: 54px;
+  --qs-left: 12px;
+  --qs-bottom: 24px;
+  --qs-row: 20px;
+  --qs-bar: #202020;
+  --qs-bar-fg: #9d9d9d;
+  --qs-tool: #0c0c0c;
+  --qs-tool-fg: #cccccc;
+  --qs-gutter: transparent;
+  --qs-gutter-fg: transparent;
+  --qs-status: #0c0c0c;
+  --qs-scroll: #3a3a3a;
+  --qs-select: #444444;
+  --qs-status-fg: #cccccc;
+}
+
+/* ===== 공통: 사이트 원래 스타일 덮어쓰기 =====
+   :not(#qs-a):not(#qs-b):not(#qs-c) = 사이트의 id 선택자 !important를 이기기 위한 특이도 보강 */
+html.qs-on {
+  padding: var(--qs-top) 0 var(--qs-bottom) var(--qs-left) !important;
+  box-sizing: border-box !important;
+  background: var(--qs-bg) !important;
+}
+
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body * {
+  font-family: var(--qs-font) !important;
+  font-size: var(--qs-size) !important;
+  font-weight: normal !important;
+  line-height: 1.45 !important;
+  color: var(--qs-fg) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  outline-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* 아이콘 스프라이트·배지 색은 대부분 ::before/::after 배경으로 그려짐 */
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body *::before,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body *::after {
+  color: var(--qs-fg) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) ::selection {
+  background: var(--qs-select, #cce3f5) !important;
+  color: var(--qs-fg) !important;
+}
+
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body h1,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body h2,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body h3,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body b,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body strong,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body th {
+  font-weight: bold !important;
+}
+
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) a {
+  color: var(--qs-link) !important;
+  text-decoration: none !important;
+}
+
+/* 이미지·영상은 완전히 숨김, 마우스 올리면 잠깐 보임 */
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) img,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) video,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) picture,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) canvas,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) iframe,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) body svg {
+  opacity: 0 !important;
+  filter: grayscale(1) !important;
+  transition: opacity 0.15s !important;
+}
+
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) img:hover,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) video:hover,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) picture:hover,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) canvas:hover {
+  opacity: 0.9 !important;
+  filter: none !important;
+}
+
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) input,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) textarea,
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) select {
+  border: 1px solid var(--qs-line) !important;
+}
+
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+  background: var(--qs-bg);
+}
+
+html.qs-on:not(#qs-a):not(#qs-b):not(#qs-c) ::-webkit-scrollbar-thumb {
+  background: var(--qs-scroll, #c1c1c1);
+  border: 3px solid var(--qs-bg);
+}
+
+/* ===== 테마별 본문 ===== */
+/* 엑셀: 셀 격자 */
+html.qs-excel {
+  background-image:
+    linear-gradient(#e1e1e1 1px, transparent 1px),
+    linear-gradient(90deg, #e1e1e1 1px, transparent 1px) !important;
+  background-size: 64px 20px !important;
+  background-position: var(--qs-left) var(--qs-top) !important;
+  background-attachment: fixed !important;
+}
+
+/* 워드: 회색 바탕 위 흰 A4 페이지 */
+html.qs-word:not(#qs-a):not(#qs-b):not(#qs-c) body {
+  background-color: #ffffff !important;
+  max-width: 800px !important;
+  margin: 18px auto !important;
+  padding: 60px 72px !important;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* VS Code: 입력창은 에디터 패널색 */
+html.qs-vscode:not(#qs-a):not(#qs-b):not(#qs-c) input,
+html.qs-vscode:not(#qs-a):not(#qs-b):not(#qs-c) textarea,
+html.qs-vscode:not(#qs-a):not(#qs-b):not(#qs-c) select {
+  background-color: #3c3c3c !important;
+}
+
+/* ===== 오버레이(리본·행번호·상태바) ===== */
+#qs-chrome,
+#qs-chrome * {
+  all: unset;
+  box-sizing: border-box;
+}
+
+#qs-chrome {
+  display: none;
+}
+
+html.qs-on #qs-chrome {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  font: 12px "Segoe UI", "맑은 고딕", "Malgun Gothic", sans-serif;
+}
+
+#qs-chrome .qs-top {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+#qs-chrome .qs-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 30px;
+  padding: 0 8px;
+  background: var(--qs-bar);
+  color: var(--qs-bar-fg);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#qs-chrome .qs-tabs span {
+  display: flex;
+  align-items: center;
+  padding: 0 11px;
+}
+
+#qs-chrome .qs-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--qs-tool);
+  color: var(--qs-tool-fg);
+  border-bottom: 1px solid var(--qs-line);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#qs-chrome .qs-cols {
+  display: flex;
+  height: 20px;
+  padding-left: 40px;
+  background: #f3f3f3;
+  color: #444444;
+  border-bottom: 1px solid #c6c6c6;
+  overflow: hidden;
+}
+
+#qs-chrome .qs-cols span {
+  display: block;
+  flex: 0 0 64px;
+  line-height: 20px;
+  text-align: center;
+  border-right: 1px solid #d4d4d4;
+}
+
+#qs-chrome .qs-rows {
+  display: block;
+  position: fixed;
+  top: var(--qs-top);
+  bottom: var(--qs-bottom);
+  left: 0;
+  width: var(--qs-left);
+  overflow: hidden;
+  background: var(--qs-gutter);
+  color: var(--qs-gutter-fg);
+}
+
+#qs-chrome .qs-rows span {
+  display: block;
+  height: var(--qs-row);
+  line-height: var(--qs-row);
+  padding-right: 8px;
+  text-align: right;
+}
+
+#qs-chrome .qs-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  padding: 0 10px;
+  background: var(--qs-status);
+  color: var(--qs-status-fg);
+  white-space: pre;
+  overflow: hidden;
+}
+
+/* 엑셀 */
+html.qs-excel #qs-chrome .qs-tabs span.on {
+  border-bottom: 3px solid #ffffff;
+  font-weight: 600;
+}
+
+html.qs-excel #qs-chrome .qs-toolbar span:first-child {
+  display: block;
+  width: 70px;
+  padding-right: 8px;
+  border-right: 1px solid #d4d4d4;
+}
+
+html.qs-excel #qs-chrome .qs-toolbar span:nth-child(2) {
+  font-style: italic;
+  color: #777777;
+}
+
+html.qs-excel #qs-chrome .qs-rows span {
+  border-bottom: 1px solid #d4d4d4;
+  border-right: 1px solid #c6c6c6;
+  text-align: center;
+  padding-right: 0;
+}
+
+/* 워드 */
+html.qs-word #qs-chrome .qs-tabs span.on {
+  border-bottom: 3px solid #ffffff;
+  font-weight: 600;
+}
+
+html.qs-word #qs-chrome .qs-toolbar span:nth-child(3) { font-weight: 700; }
+html.qs-word #qs-chrome .qs-toolbar span:nth-child(4) { font-style: italic; }
+html.qs-word #qs-chrome .qs-toolbar span:nth-child(5) { text-decoration: underline; }
+
+/* VS Code */
+html.qs-vscode #qs-chrome .qs-tabs {
+  height: 35px;
+  padding: 0;
+}
+
+html.qs-vscode #qs-chrome .qs-tabs span {
+  padding: 0 18px;
+  background: #2d2d2d;
+  border-right: 1px solid #252526;
+}
+
+html.qs-vscode #qs-chrome .qs-tabs span.on {
+  background: #1e1e1e;
+  color: #ffffff;
+  border-top: 1px solid #007acc;
+}
+
+html.qs-vscode #qs-chrome .qs-toolbar {
+  height: 22px;
+  gap: 6px;
+  padding-left: 16px;
+  border-bottom: none;
+}
+
+html.qs-vscode #qs-chrome .qs-toolbar span + span::before {
+  content: "›  ";
+}
+
+html.qs-vscode #qs-chrome .qs-rows span {
+  font-family: Consolas, "D2Coding", monospace;
+  font-size: 13px;
+}
+
+/* 터미널 */
+html.qs-terminal #qs-chrome .qs-tabs {
+  padding: 0 4px;
+  gap: 2px;
+}
+
+html.qs-terminal #qs-chrome .qs-tabs span {
+  margin-top: 4px;
+  padding: 0 14px;
+}
+
+html.qs-terminal #qs-chrome .qs-tabs span.on {
+  background: #0c0c0c;
+  color: #ffffff;
+}
+
+html.qs-terminal #qs-chrome .qs-toolbar,
+html.qs-terminal #qs-chrome .qs-status {
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0 12px;
+  border: none;
+  font-family: "Cascadia Mono", Consolas, "D2Coding", monospace;
+  font-size: 13px;
+}
+
+html.qs-terminal #qs-chrome .qs-toolbar span:nth-child(1),
+html.qs-terminal #qs-chrome .qs-status span:nth-child(1) {
+  color: #16c60c;
+}
+
+html.qs-terminal #qs-chrome .qs-toolbar span:nth-child(2),
+html.qs-terminal #qs-chrome .qs-status span:nth-child(2) {
+  color: #3b78ff;
+  margin-right: 8px;
+}
+
+html.qs-terminal #qs-chrome .qs-status span:nth-child(3) {
+  display: block;
+  width: 8px;
+  height: 15px;
+  background: #cccccc;
+  animation: qs-blink 1s steps(1) infinite;
+}
+
+@keyframes qs-blink {
+  50% { opacity: 0; }
+}
+
+/* ===== 읽기 모드: 원본 위를 Shadow DOM 뷰로 덮음 ===== */
+#qs-view {
+  display: none !important;
+}
+
+html.qs-reader #qs-view {
+  display: block !important;
+  position: fixed !important;
+  top: var(--qs-top) !important;
+  bottom: var(--qs-bottom) !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 2147483646 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: var(--qs-bg) !important;
+}
+
+html.qs-reader,
+html.qs-reader body {
+  overflow: hidden !important;
+}
+
+/* 행번호·줄번호는 뷰 안에서 같이 스크롤되므로 고정 오버레이는 숨김 */
+html.qs-reader #qs-chrome .qs-rows {
+  display: none;
+}
+
+/* 터미널 읽기 모드: 셸이 자체 프롬프트를 가지므로 고정 명령줄·하단 프롬프트 숨김 */
+html.qs-terminal.qs-reader {
+  --qs-top: 30px;
+  --qs-bottom: 0px;
+}
+
+html.qs-terminal.qs-reader #qs-chrome .qs-toolbar,
+html.qs-terminal.qs-reader #qs-chrome .qs-status {
+  display: none;
+}
