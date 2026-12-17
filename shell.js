@@ -9,7 +9,6 @@
 globalThis.QsShell = (() => {
   const COMMANDS = ['ls', 'cat', 'open', 'grep', 'search', 'cd', 'back', 'forward', 'pwd', 'reload',
     'clear', 'history', 'help', 'whoami', 'build', 'exit'];
-  const CHROME_SEL = 'nav,header,footer,[role="navigation"],[role="banner"],[role="contentinfo"]';
   const HISTORY_KEY = 'shellHistory';
 
   const CSS = `
@@ -151,32 +150,6 @@ globalThis.QsShell = (() => {
   }
 
   // ---------- 페이지 모델 ----------
-  function scanLinks() {
-    const res = [];
-    const seen = new Set();
-    let dir = '';
-    for (const l of u.extract()) {
-      if (l.kind !== 'text') continue;
-      if (l.tag.startsWith('H')) dir = textOf(l).replace(/\//g, '·').slice(0, 40);
-      for (const s of l.segs) {
-        const text = s.text.trim();
-        if (!s.target || !text) continue;
-        const key = text + '|' + s.href;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        res.push({ text, target: s.target, href: s.href, dir, chrome: !!s.target.closest(CHROME_SEL) });
-      }
-    }
-    return res;
-  }
-
-  function findSearchInput() {
-    const inputs = u.extract().filter((l) => l.kind === 'input').map((l) => l.el);
-    const isSearch = (e) => e.type === 'search' || /^(q|query|keyword|search|kw)$/i.test(e.name)
-      || /검색|search/i.test(e.placeholder || '') || /search/i.test(e.getAttribute('role') || '');
-    return inputs.find(isSearch) || inputs[0] || null;
-  }
-
   function openEntry(entry, newTab) {
     if (newTab) {
       if (!entry.href) throw new Error('새 탭으로 열 수 없는 항목입니다');
@@ -194,7 +167,7 @@ globalThis.QsShell = (() => {
     const all = args.includes('-a');
     const navOnly = args.includes('nav');
     const word = args.filter((a) => !a.startsWith('-') && a !== 'nav').join(' ').toLowerCase();
-    const model = scanLinks();
+    const model = u.scanLinks();
 
     let entries = model.filter((e) => (navOnly ? e.chrome : all || !e.chrome));
     if (!entries.length && !navOnly) entries = model; // nav/header 태그를 안 쓰는 사이트
@@ -258,7 +231,7 @@ globalThis.QsShell = (() => {
       if (!entry) throw new Error(`${arg}: 없는 번호입니다 (ls 로 확인)`);
       return openEntry(entry, newTab);
     }
-    const entry = scanLinks().find((e) => e.text.toLowerCase().includes(arg.toLowerCase()));
+    const entry = u.scanLinks().find((e) => e.text.toLowerCase().includes(arg.toLowerCase()));
     if (!entry) throw new Error(`${arg}: No such file or directory`);
     openEntry(entry, newTab);
   }
@@ -266,7 +239,7 @@ globalThis.QsShell = (() => {
   function search(args) {
     const q = args.join(' ');
     if (!q) throw new Error('usage: search <검색어>');
-    const target = findSearchInput();
+    const target = u.findSearchInput();
     if (!target) throw new Error('이 페이지에는 검색창이 없습니다');
     line(['m', `searching "${q}" ...`]);
     u.setNativeValue(target, q);
@@ -367,7 +340,7 @@ globalThis.QsShell = (() => {
       else if (name === 'mvn' || name === 'build') { settle(echoEl); await build(); }
       else if (HANDLERS[name]) await HANDLERS[name](args);
       else if (looksLikeUrl(cmd)) cd([cmd]);
-      else if (findSearchInput()) search(splitArgs(cmd));
+      else if (u.findSearchInput()) search(splitArgs(cmd));
       else grep(splitArgs(cmd));
     } catch (e) {
       line(['r', `${name}: ${e.message}`]);

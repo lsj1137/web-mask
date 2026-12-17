@@ -475,3 +475,24 @@ html.qs-terminal.qs-reader #qs-chrome .qs-toolbar,
 html.qs-terminal.qs-reader #qs-chrome .qs-status {
   display: none;
 }
+
+/* 엑셀 읽기 모드: 수식줄·열머리글·시트탭을 뷰 안에서 직접 그리므로 고정 오버레이는 리본만 */
+html.qs-excel.qs-reader {
+  --qs-top: 30px;
+  --qs-bottom: 0px;
+}
+
+html.qs-excel.qs-reader #qs-chrome .qs-toolbar,
+html.qs-excel.qs-reader #qs-chrome .qs-cols,
+html.qs-excel.qs-reader #qs-chrome .qs-status {
+  display: none;
+}
+
+/* VS Code 읽기 모드: 제목줄·탐색기·에디터 탭을 뷰 안에서 그리므로 상단 오버레이 숨김 (상태바만 유지) */
+html.qs-vscode.qs-reader {
+  --qs-top: 0px;
+}
+
+html.qs-vscode.qs-reader #qs-chrome .qs-top {
+  display: none;
+}
