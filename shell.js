@@ -76,6 +76,9 @@ globalThis.QsShell = (() => {
   let out = null;
   let input = null;
   let promptLine = null;
+  let saved = null;        // Esc 위장 전 화면 (다시 Esc 누르면 복원)
+  let savedScroll = 0;
+  let buildId = 0;         // 진행 중인 빌드 로그를 중단할 때 사용
   let active = false;
   let busy = false;
   let links = [];          // 마지막 ls/grep 결과 (번호 = index + 1)
@@ -269,7 +272,7 @@ globalThis.QsShell = (() => {
       ['cd <주소|단어|..>', '이동 (.. = 뒤로, ~ = 사이트 첫 화면)'],
       ['back  forward  reload  pwd', '브라우저 이동'],
       ['history  clear  exit', '기록 / 화면 지우기 / 위장 끄기'],
-      ['Esc', '빌드 로그 위장 (clear 로 복귀)'],
+      ['Esc', '빌드 로그로 위장 / 다시 Esc 로 복귀'],
       ['글자+↑↓  Tab  PgUp/PgDn  Ctrl+L', '명령 기록 / 자동완성 / 스크롤 / 지우기']
     ].forEach(([k, v]) => line(['c col', k], v));
   }
@@ -277,23 +280,44 @@ globalThis.QsShell = (() => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
   async function build() {
+    const id = ++buildId;
     busy = true;
-    promptLine.style.visibility = 'hidden';
+    promptLine.style.opacity = '0';
     try {
       const start = Date.now();
       for (const [cls, text, wait] of BUILD_LOG) {
         line([cls, text]);
         scroller.scrollTop = scroller.scrollHeight;
         await sleep(wait || 120 + Math.random() * 380);
-        if (!active) return;
+        if (!active || id !== buildId) return;
       }
       line(['b', `[INFO] Total time:  ${((Date.now() - start) / 1000).toFixed(3)} s`]);
       line(['b', `[INFO] Finished at: ${new Date().toISOString().slice(0, 19)}+09:00`]);
       line(['b', '[INFO] ------------------------------------------------------------------------']);
     } finally {
-      busy = false;
-      if (promptLine) promptLine.style.visibility = '';
+      if (id === buildId) {
+        busy = false;
+        if (promptLine) promptLine.style.opacity = '';
+      }
     }
+  }
+
+  // Esc: 지금 화면을 치워두고 빌드 로그로 위장 ↔ 다시 Esc면 빌드 중단하고 원래 화면 복원
+  function toggleDecoy() {
+    if (saved) {
+      buildId++;
+      busy = false;
+      promptLine.style.opacity = '';
+      out.replaceChildren(...saved);
+      saved = null;
+      scroller.scrollTop = savedScroll;
+      return;
+    }
+    saved = [...out.childNodes];
+    savedScroll = scroller.scrollTop;
+    out.replaceChildren();
+    line(promptNode(), 'mvn clean install -DskipTests');
+    build();
   }
 
   const HANDLERS = {
@@ -465,9 +489,7 @@ globalThis.QsShell = (() => {
       else if (v && hits.length > 1) line(promptNode(), v, '\n', hits.join('  '));
     } else if (e.key === 'Escape') {
       e.preventDefault();
-      if (busy) return;
-      out.replaceChildren();
-      run('mvn clean install -DskipTests');
+      toggleDecoy();
     } else if (e.key === 'PageUp' || e.key === 'PageDown') {
       e.preventDefault();
       scroller.scrollBy(0, (e.key === 'PageUp' ? -1 : 1) * scroller.clientHeight * 0.9);
@@ -490,6 +512,11 @@ globalThis.QsShell = (() => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     input.focus({ preventScroll: true });
     e.stopPropagation();
+    // 포커스가 셸 밖에 있을 때도 Esc 위장/복귀는 바로 처리
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      toggleDecoy();
+    }
   }
 
   function stopBubble(e) {
@@ -552,6 +579,8 @@ globalThis.QsShell = (() => {
     out = null;
     input = null;
     promptLine = null;
+    saved = null;
+    buildId++;
     bar = null;
     navItems = [];
     curItems = [];

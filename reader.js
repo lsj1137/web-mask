@@ -924,12 +924,12 @@ globalThis.QsReader = (() => {
   function onKey(e) {
     if (!shadow || !RENDER[theme]) return;
     e.stopPropagation(); // 가려진 원본 사이트의 단축키 차단 (브라우저 단축키는 그대로)
-    if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중
     const k = e.key;
     const inBox = !!searchBox && e.composedPath()[0] === searchBox;
     const mod = e.ctrlKey || e.metaKey || e.altKey;
 
-    if (k === 'Escape') {
+    // Esc 는 한글 입력 상태(keyCode 229)여도 처리 → 조합 검사보다 먼저
+    if (k === 'Escape' || e.code === 'Escape') {
       e.preventDefault();
       // 팝업·검색어가 있으면 그것부터 닫고, 없으면 가짜 업무 화면 전환
       if (ui.palette) ui.palette = false;
@@ -938,6 +938,7 @@ globalThis.QsReader = (() => {
       searchBox?.blur();
       return render(true);
     }
+    if (e.isComposing || e.keyCode === 229) return; // 한글 조합 중
     if (k === 'ArrowDown' || k === 'ArrowUp') {
       if (!nav.length) return;
       e.preventDefault();
